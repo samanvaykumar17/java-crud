@@ -27,6 +27,11 @@ public class TaskService {
         return taskRepository.findAll();
     }
 
+    // View task by id
+    public Task getTaskById(Long id) {
+        return taskRepository.findById(id).orElse(null);
+    }
+
     // Update task
     public Task updateTask(Long id, Task updatedTask) {
 

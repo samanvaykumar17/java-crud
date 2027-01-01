@@ -63,4 +63,20 @@ public class TaskController {
 
         return ResponseEntity.noContent().build();
     }
+
+
+    // GET TASK BY ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Task> getTask(@PathVariable Long id) {
+
+
+        Task foundTask = taskService.getTaskById(id);
+
+        if (foundTask == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(foundTask);
+
+    }
 }
