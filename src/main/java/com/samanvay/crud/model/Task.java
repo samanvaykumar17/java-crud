@@ -1,9 +1,24 @@
 
 package com.samanvay.crud.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Task {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+
+    /*
+    Important: @Entity tells Hibernate that this class represents a database table.
+    @GeneratedValue automatically generates the ID when a new task is inserted.
+    */
+    
     private String title;
     private String description;
     private boolean completed;

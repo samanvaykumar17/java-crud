@@ -2,40 +2,36 @@
 package com.samanvay.crud.service;
 
 import com.samanvay.crud.model.Task;
+import com.samanvay.crud.repository.TaskRepository;
+
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class TaskService {
 
-    private final ConcurrentHashMap<Long, Task> tasks =
-            new ConcurrentHashMap<>();
+    private final TaskRepository taskRepository;
 
-    private final AtomicLong idGenerator = new AtomicLong(1);
+    public TaskService(TaskRepository taskRepository) {
+        this.taskRepository = taskRepository;
+    }
 
     // Create task
     public Task createTask(Task task) {
-        Long id = idGenerator.getAndIncrement();
-
-        task.setId(id);
-        tasks.put(id, task);
-
-        return task;
+        return taskRepository.save(task);
     }
 
     // View all tasks
     public List<Task> getAllTasks() {
-        return new ArrayList<>(tasks.values());
+        return taskRepository.findAll();
     }
 
     // Update task
     public Task updateTask(Long id, Task updatedTask) {
 
-        Task existingTask = tasks.get(id);
+        Task existingTask = taskRepository.findById(id)
+                .orElse(null);
 
         if (existingTask == null) {
             return null;
@@ -45,11 +41,17 @@ public class TaskService {
         existingTask.setDescription(updatedTask.getDescription());
         existingTask.setCompleted(updatedTask.isCompleted());
 
-        return existingTask;
+        return taskRepository.save(existingTask);
     }
 
     // Delete task
     public boolean deleteTask(Long id) {
-        return tasks.remove(id) != null;
+
+        if (!taskRepository.existsById(id)) {
+            return false;
+        } 
+
+        taskRepository.deleteById(id);
+        return true;
     }
 }

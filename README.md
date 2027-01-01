@@ -1,6 +1,7 @@
 
 
-docker compose up --build -d
+docker compose up --build -d (for new changes)
+docker compose up -d (eisting)
 
 docker ps 
 
